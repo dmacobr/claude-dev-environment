@@ -1,0 +1,9 @@
+﻿{
+  "plugins": [
+    "caveman@caveman",
+    "claude-md-management@claude-plugins-official",
+    "code-simplifier@claude-plugins-official",
+    "security-guidance@claude-plugins-official",
+    "superpowers@claude-plugins-official"
+  ]
+}

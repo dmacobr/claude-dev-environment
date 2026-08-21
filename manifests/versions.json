@@ -1,0 +1,9 @@
+﻿{
+    "generatedAt":  "2026-08-21T05:38:14",
+    "computer":  "DMACO",
+    "claude":  "2.1.238 (Claude Code)",
+    "codex":  "codex-cli 0.147.0",
+    "node":  "v24.19.0",
+    "npm":  "11.17.0",
+    "git":  "git version 2.54.0.windows.1"
+}

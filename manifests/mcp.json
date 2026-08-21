@@ -1,0 +1,34 @@
+﻿{
+  "mcpServers": [
+    {
+      "name": "context7",
+      "scope": "user",
+      "status": "enabled"
+    },
+    {
+      "name": "github",
+      "scope": "user",
+      "status": "enabled"
+    },
+    {
+      "name": "codex-cli",
+      "scope": "user",
+      "status": "enabled"
+    },
+    {
+      "name": "gemini-cli",
+      "scope": "user",
+      "status": "enabled"
+    },
+    {
+      "name": "playwright",
+      "scope": "user",
+      "status": "enabled"
+    },
+    {
+      "name": "aws-mcp",
+      "scope": "user",
+      "status": "pending-fix"
+    }
+  ]
+}

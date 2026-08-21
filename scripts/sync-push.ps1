@@ -1,21 +1,11 @@
-﻿$ErrorActionPreference = "Stop"
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
 
 $Repo = Split-Path $PSScriptRoot -Parent
-$ClaudeHome = Join-Path $env:USERPROFILE ".claude"
+$ClaudeHome = "$env:USERPROFILE\.claude"
 
 Write-Host ""
-Write-Host "========================================"
-Write-Host " PUSH LOCAL CONFIG TO REPOSITORY"
-Write-Host "========================================"
-Write-Host ""
-
-if (-not (Test-Path "$Repo\.git")) {
-    throw "Repository not found: $Repo"
-}
-
-if (-not (Test-Path "$ClaudeHome\CLAUDE.md")) {
-    throw "Global CLAUDE.md not found."
-}
+Write-Host "=== SYNC LOCAL -> REPOSITORY ==="
 
 Copy-Item `
     "$ClaudeHome\CLAUDE.md" `
@@ -25,7 +15,8 @@ Copy-Item `
 $SourceRules = "$ClaudeHome\rules"
 $TargetRules = "$Repo\claude\rules"
 
-New-Item -ItemType Directory -Force -Path $TargetRules | Out-Null
+New-Item -ItemType Directory -Force $TargetRules |
+    Out-Null
 
 if (Test-Path $SourceRules) {
 
@@ -39,17 +30,18 @@ if (Test-Path $SourceRules) {
         -Force
 }
 
-Write-Host "Claude configuration copied to repository."
 Write-Host ""
-
-$Hash = (Get-FileHash "$Repo\claude\CLAUDE.md" -Algorithm SHA256).Hash
-
 Write-Host "CLAUDE.md SHA256:"
-Write-Host $Hash
+
+(Get-FileHash `
+    "$Repo\claude\CLAUDE.md" `
+    -Algorithm SHA256
+).Hash
 
 Write-Host ""
 Write-Host "Git status:"
+
 git -C $Repo status --short
 
 Write-Host ""
-Write-Host "No commit or push was performed automatically."
+Write-Host "Review changes before commit/push."

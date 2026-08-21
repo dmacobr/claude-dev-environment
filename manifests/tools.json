@@ -1,0 +1,22 @@
+﻿{
+  "reference": {
+    "claude": "2.1.238",
+    "codex": "0.147.0",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "python": "3.12.7",
+    "uv": "0.12.1",
+    "awsCli": "2.36.16",
+    "git": "2.54.0.windows.1",
+    "githubCli": "2.98.0"
+  },
+  "githubMcp": {
+    "version": "1.8.0",
+    "sha256": "E8CF444BC58DD3A47938504D4D85E338D76BF558AF463D252CBC554CCAC4C256"
+  },
+  "codexMcp": {
+    "repository": "https://github.com/Mr-Tomahawk/codex-cli-mcp-tool",
+    "version": "1.0.5",
+    "commit": "e691e1c8e258573a7bdb54031deb19eb0b328d84"
+  }
+}

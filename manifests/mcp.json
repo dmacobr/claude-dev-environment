@@ -1,48 +1,76 @@
-﻿{
+{
+  "schemaVersion": 2,
   "mcpServers": [
     {
       "name": "context7",
       "scope": "user",
+      "transport": "http",
+      "url": "https://mcp.context7.com/mcp",
       "status": "enabled"
     },
     {
       "name": "github",
       "scope": "user",
+      "transport": "stdio",
+      "implementation": "%USERPROFILE%\\Tools\\github-mcp-server\\github-mcp-server.exe",
+      "arguments": [
+        "--read-only",
+        "--toolsets",
+        "repos,issues,pull_requests,actions,code_security",
+        "stdio",
+        "--oauth-scopes",
+        "repo,read:org"
+      ],
       "status": "enabled"
     },
     {
       "name": "codex-cli",
       "scope": "user",
+      "transport": "stdio",
+      "implementation": "node",
+      "entrypoint": "%USERPROFILE%\\codex-cli-mcp-tool\\dist\\index.js",
       "status": "enabled"
     },
     {
       "name": "gemini-cli",
       "scope": "user",
+      "transport": "stdio",
+      "implementation": "npx -y gemini-mcp-tool@latest",
       "status": "enabled"
     },
     {
       "name": "playwright",
       "scope": "user",
+      "transport": "stdio",
+      "implementation": "npx -y @playwright/mcp@latest",
       "status": "enabled"
+    },
+    {
+      "name": "digitalocean",
+      "scope": "user",
+      "transport": "stdio",
+      "implementation": "npx -y @digitalocean/mcp@latest",
+      "services": [
+        "droplets",
+        "apps",
+        "databases",
+        "networking",
+        "spaces",
+        "docs"
+      ],
+      "authentication": {
+        "type": "environment-variable",
+        "name": "DIGITALOCEAN_API_TOKEN",
+        "persistInRepository": false
+      },
+      "status": "enabled-when-token-present"
     },
     {
       "name": "aws-mcp",
       "scope": "user",
-      "status": "pending-fix"
-    }
-    {
-      "name": "digitalocean",
-      "scope": "user",
-      "implementation": "@digitalocean/mcp",
-      "services": [
-      "droplets",
-      "apps",
-      "databases",
-      "networking",
-      "spaces"
-      ],
-      "authentication": "DIGITALOCEAN_API_TOKEN",
-      "status": "enabled"
+      "status": "disabled-known-error",
+      "knownError": "-32602 Invalid request parameters",
+      "note": "AWS CLI remains managed; only the AWS MCP integration is intentionally skipped."
     }
   ]
 }

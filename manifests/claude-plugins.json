@@ -1,9 +1,26 @@
-﻿{
+{
+  "schemaVersion": 2,
+  "marketplaces": [
+    {
+      "name": "caveman",
+      "source": "JuliusBrussee/caveman"
+    },
+    {
+      "name": "claude-plugins-official",
+      "source": "anthropics/claude-plugins-official"
+    }
+  ],
   "plugins": [
     "caveman@caveman",
     "claude-md-management@claude-plugins-official",
     "code-simplifier@claude-plugins-official",
     "security-guidance@claude-plugins-official",
     "superpowers@claude-plugins-official"
-  ]
+  ],
+  "policy": {
+    "missing": "install",
+    "unhealthy": "repair",
+    "newerAvailable": "prompt",
+    "installAllMarketplacePlugins": false
+  }
 }

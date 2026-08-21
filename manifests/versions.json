@@ -1,9 +1,26 @@
-﻿{
-    "generatedAt":  "2026-08-21T05:38:14",
-    "computer":  "DMACO",
-    "claude":  "2.1.238 (Claude Code)",
-    "codex":  "codex-cli 0.147.0",
-    "node":  "v24.19.0",
-    "npm":  "11.17.0",
-    "git":  "git version 2.54.0.windows.1"
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-21T15:06:00-03:00",
+  "source": "observed during bootstrap V7.2 validation on the current Windows environment",
+  "bootstrapVersion": "7.2",
+  "claude": "2.1.238",
+  "codex": "0.149.0",
+  "agy": "1.1.17",
+  "node": "25.0.0",
+  "npm": "11.11.0",
+  "pythonDefault": "3.11.5",
+  "pythonDefaultPath": "C:\\Python311\\python.exe",
+  "pythonManagedTarget": "3.12",
+  "uv": "0.12.5",
+  "awsCli": "2.36.28",
+  "git": "2.55.0.windows.3",
+  "githubCli": "2.98.0",
+  "githubMcp": "1.8.0",
+  "codexMcpCommit": "e691e1c8e258573a7bdb54031deb19eb0b328d84",
+  "notes": [
+    "Claude 2.1.238 was newer than the stable channel observed during bootstrap and was preserved.",
+    "GitHub MCP 1.10.1 was observed as available; the installed 1.8.0 version was preserved after update was declined.",
+    "The default python command resolves to Python 3.11.5; the bootstrap-managed WinGet package target remains Python 3.12.",
+    "AGY authentication state is intentionally not inferred by bootstrap; AGY validates its own keyring at launch."
+  ]
 }

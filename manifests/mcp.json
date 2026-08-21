@@ -30,5 +30,19 @@
       "scope": "user",
       "status": "pending-fix"
     }
+    {
+      "name": "digitalocean",
+      "scope": "user",
+      "implementation": "@digitalocean/mcp",
+      "services": [
+      "droplets",
+      "apps",
+      "databases",
+      "networking",
+      "spaces"
+      ],
+      "authentication": "DIGITALOCEAN_API_TOKEN",
+      "status": "enabled"
+    }
   ]
 }

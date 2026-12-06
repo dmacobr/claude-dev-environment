@@ -8,7 +8,8 @@ $script:TranscriptStarted = $false
 
 # ============================================================
 # DMACO DEVELOPMENT ENVIRONMENT BOOTSTRAP
-# Version: 7.2 - explicit login + AGY auth-state false-negative fix
+# Version: 7.3 - adds PowerShell 7 (managed) and Obsidian (optional) for
+#                universal-ai-agent-memory-bridge
 #
 # POLICY
 #
@@ -123,6 +124,12 @@ $ManagedWingetPackages = @(
         Name = "AWS CLI"
         Id = "Amazon.AWSCLI"
         Command = "aws"
+        VersionArgs = @("--version")
+    },
+    [PSCustomObject]@{
+        Name = "PowerShell 7"
+        Id = "Microsoft.PowerShell"
+        Command = "pwsh"
         VersionArgs = @("--version")
     }
 )
@@ -1012,6 +1019,65 @@ function Ensure-BaseComponent {
 
     if (-not [string]::IsNullOrWhiteSpace($ResolvedPath)) {
         Write-LogInfo ("Path: {0}" -f $ResolvedPath)
+    }
+}
+
+
+# Obsidian is an OPTIONAL component. It is not a managed base tool because:
+#   - its winget-installed exe is not added to PATH, so Has-Command/
+#     Ensure-BaseComponent cannot detect or health-check it;
+#   - "Obsidian.exe --version" does not print a version (requires the CLI
+#     interface to be enabled manually in Settings, which this bootstrap
+#     will not flip automatically).
+# It exists only so a fresh machine has what the follow-up project
+# universal-ai-agent-memory-bridge needs for its Obsidian vault (Etapa 5).
+# A failure here only warns; it never fails the bootstrap.
+function Get-ObsidianExePath {
+    $Candidates = @(
+        (Join-Path $env:LOCALAPPDATA "Programs\Obsidian\Obsidian.exe"),
+        (Join-Path $env:ProgramFiles "Obsidian\Obsidian.exe")
+    )
+
+    foreach ($Candidate in $Candidates) {
+        if (Test-Path -LiteralPath $Candidate -PathType Leaf) {
+            return $Candidate
+        }
+    }
+
+    return $null
+}
+
+function Ensure-Obsidian {
+    Write-Status "CHECK" "Obsidian (optional - used by universal-ai-agent-memory-bridge)"
+
+    try {
+        $ExePath = Get-ObsidianExePath
+
+        if (-not $ExePath) {
+            Write-Status "INSTALL" "Obsidian"
+
+            Install-WingetComponent -Component (
+                [PSCustomObject]@{ Name = "Obsidian"; Id = "Obsidian.Obsidian" }
+            )
+
+            $ExePath = Get-ObsidianExePath
+        }
+
+        if (-not $ExePath) {
+            Write-LogWarning "Obsidian installation could not be confirmed. Install it manually if you plan to use universal-ai-agent-memory-bridge's Obsidian vault."
+            return
+        }
+
+        $ProductVersion = [string](Get-Item -LiteralPath $ExePath).VersionInfo.ProductVersion
+
+        Write-Status "HEALTHY" ("Obsidian - {0}" -f $ProductVersion)
+        Write-LogInfo ("Path: {0}" -f $ExePath)
+    }
+    catch {
+        Write-LogWarning (
+            "Obsidian check/install failed, continuing (optional component): {0}" -f
+            $_.Exception.Message
+        )
     }
 }
 
@@ -3709,6 +3775,9 @@ else {
         )
     )
 }
+
+Write-Section "OPTIONAL TOOLS"
+Ensure-Obsidian
 
 
 # ============================================================

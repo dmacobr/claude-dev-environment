@@ -166,6 +166,28 @@ function Show-Command {
     }
 }
 
+function Show-Obsidian {
+    # Obsidian is optional (used by the follow-up project
+    # universal-ai-agent-memory-bridge). It is not on PATH when installed
+    # via winget, so it is checked by file path, not by command name -
+    # a missing Obsidian is a WARN, never a FAILED.
+    $Candidates = @(
+        (Join-Path $env:LOCALAPPDATA "Programs\Obsidian\Obsidian.exe"),
+        (Join-Path $env:ProgramFiles "Obsidian\Obsidian.exe")
+    )
+
+    $ExePath = $Candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+
+    if (-not $ExePath) {
+        Write-Doctor "WARN" "Obsidian: not found (optional, used by universal-ai-agent-memory-bridge)"
+        return
+    }
+
+    $ProductVersion = [string](Get-Item -LiteralPath $ExePath).VersionInfo.ProductVersion
+    Write-Doctor "HEALTHY" ("Obsidian: {0}" -f $ProductVersion)
+    Write-Host ("{0}          Path: {1}" -f (Get-TimePrefix), $ExePath)
+}
+
 function Test-JsonFile {
     param([Parameter(Mandatory)][string]$Path)
 
@@ -238,6 +260,7 @@ Write-Section "TOOLS"
 
 Show-Command "git" @("--version")
 Show-Command "gh" @("--version")
+Show-Command "pwsh" @("--version")
 Show-Command "node" @("--version")
 Show-Command "npm" @("--version")
 Show-Command "python" @("--version")
@@ -246,6 +269,7 @@ Show-Command "aws" @("--version")
 Show-Command "claude" @("--version")
 Show-Command "codex" @("--version")
 Show-Command "agy" @("--version")
+Show-Obsidian
 
 $PythonResult = Invoke-Capture `
     -Command "python" `

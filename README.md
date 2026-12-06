@@ -4,6 +4,10 @@ Reproducible, self-healing Windows development environment for Claude Code, Code
 
 The repository is designed to configure a new developer machine without synchronizing credentials, sessions, tokens or other private runtime state.
 
+## Related projects
+
+This repository provisions the machine (installs, updates, repairs). The follow-up layer built on top of it is [dmacobr/universal-ai-agent-memory-bridge](https://github.com/dmacobr/universal-ai-agent-memory-bridge) — shared memory/context between Claude, Codex and Gemini/Antigravity, assuming this bootstrap already ran. It needs, beyond the base tools managed here: PowerShell 7 (`pwsh`, managed as of bootstrap v7.3) and Obsidian (optional, managed as of v7.3). A second Claude profile (`CLAUDE_CONFIG_DIR`) for that project's optional dual-account track can be scaffolded with `scripts\ensure-secondary-claude-profile.ps1` (never logs in automatically).
+
 ## Bootstrap behavior
 
 Run:
@@ -41,7 +45,7 @@ Local version newer than the published stable version
 -> never downgrade automatically
 ```
 
-The current bootstrap line is V7.2.
+The current bootstrap line is V7.3.
 
 ## Timeline and logs
 
@@ -149,11 +153,18 @@ The environment checks, installs when missing, validates and repairs:
 - Python
 - uv
 - AWS CLI
+- PowerShell 7 (`pwsh`)
 - Claude Code
 - Codex CLI
 - Google Antigravity CLI (`agy`)
 
 The bootstrap currently manages the WinGet Python 3.12 package, but it does not silently rewrite the user's persistent `PATH`. If another Python installation appears first in `PATH`, the bootstrap reports the mismatch and preserves the current default.
+
+### Optional tools
+
+Checked/installed on a best-effort basis — a failure here only warns, it never fails the bootstrap:
+
+- **Obsidian**: not on `PATH` after a winget install and has no usable `--version` output, so it is checked by file path instead of by command name. Needed for [universal-ai-agent-memory-bridge](https://github.com/dmacobr/universal-ai-agent-memory-bridge)'s Obsidian vault (Etapa 5), not by anything in this repository itself.
 
 ## AI CLI update policy
 

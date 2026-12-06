@@ -33,6 +33,7 @@ $Versions = [ordered]@{
     aws    = Get-Version "aws" @("--version")
     git    = Get-Version "git" @("--version")
     gh     = Get-Version "gh" @("--version")
+    pwsh   = Get-Version "pwsh" @("--version")
 }
 
 $Versions |

@@ -35,9 +35,11 @@ Gemini CLI, Codex CLI, and Playwright MCP are general-purpose auxiliary tools av
 
 Use them when they reduce unnecessary context usage, accelerate analysis, or improve solution quality. Claude remains responsible for the final decision, implementation review, and validation.
 
+**Before starting any task that matches one of the listed use cases below for Gemini, Codex, or Playwright MCP, delegate to that tool first.** Doing the task directly is the exception, not the default. Going direct requires a stated reason (e.g., the task is exploratory and requires an interactive debugging loop Claude is already running, the tool is unavailable, or the task is trivial enough that delegating would cost more than it saves) — not silence. "I'll just do this myself, it's quick" is exactly the rationalization this rule exists to block: a task being quick to do directly does not make it more consistent with this policy than handing it to the right tool first.
+
 ### Gemini CLI
 
-Use Gemini primarily for large-context reading and broad analysis tasks such as:
+Delegate to Gemini, by default, large-context reading and broad analysis tasks such as:
 
 - Mapping large repositories or directory structures.
 - Summarizing extensive documentation, ADRs, or large collections of files.
@@ -45,7 +47,18 @@ Use Gemini primarily for large-context reading and broad analysis tasks such as:
 - Producing an initial repository or architecture assessment before deeper investigation.
 - Locating potentially relevant areas of a large codebase.
 
-Consider delegating the initial analysis to Gemini when dealing with a file larger than approximately 500 lines or more than three related files.
+Delegate the initial analysis to Gemini whenever a file is larger than approximately 500 lines or more than three related files are involved — this threshold is a trigger to delegate, not a judgment call to weigh each time.
+
+**Known limitation:** Gemini's `@file` references are hard-restricted to the current Claude Code session's project directory — it refuses any path outside it, with no override available. To delegate analysis of a *different* local repository, read it directly instead, or start a new session rooted there.
+
+**Red flags that mean "delegate, don't go direct":**
+
+| Thought | Reality |
+|---------|---------|
+| "I can just grep/read it myself" | Possible does not mean cheap. Grepping across many files burns context Gemini would have spent instead. |
+| "I already have a mental model of this codebase" | A prior session's model goes stale. Re-verify broad structure through Gemini, then confirm specifics locally. |
+| "It's just a few files" | "A few" creeping past three is exactly the threshold for delegating, not for staying direct. |
+| "I'll get a faster answer reading it myself" | Faster for Claude's turn, slower for the context budget the rest of the task needs. |
 
 Gemini results must always be verified against the actual repository.
 
@@ -63,15 +76,27 @@ If Gemini produces significant hallucinated information, do not repeatedly submi
 
 ### Codex CLI
 
-Use Codex primarily for well-defined and bounded coding tasks such as:
+Delegate to Codex, by default, any well-defined and bounded coding task such as:
 
 - Writing or reviewing tests for a specific function or class.
 - Reviewing a file for bugs, regressions, or security issues.
 - Refactoring an isolated unit while preserving behavior.
 - Generating boilerplate, configuration files, schemas, or migrations with clear requirements.
 - Suggesting a focused implementation for a clearly defined problem.
+- Fixing a single, already-identified, narrow issue (e.g., a flagged security finding, a failing test, a specific bug report) — this is a bounded fix even when it touches code Claude just wrote.
+
+**Red flags that mean "delegate, don't go direct":**
+
+| Thought | Reality |
+|---------|---------|
+| "I already have the fix in my head" | Having the fix is not the same as this being an architecture decision only Claude can make. Hand the implementation to Codex anyway. |
+| "It's faster if I just do it" | Faster this one time trades away the habit. The rule is default-delegate, not delegate-when-convenient. |
+| "It's a tiny diff" | Tiny bounded diffs are exactly Codex's use case, not an exception to it. |
+| "I just found this bug myself, I'll just fix it" | Finding the bug is Claude's job; implementing the fix for a narrow, already-scoped bug is Codex's default job. |
 
 Always provide Codex with explicit context, including relevant files, objectives, constraints, existing conventions, and the expected output.
+
+**Known limitation:** by default, Codex also operates in the current session's project directory. Unlike Gemini, it accepts an explicit working-directory parameter to target a different local repository — but this must be set deliberately; it is not automatic.
 
 Claude must review all Codex output before applying it.
 
@@ -87,7 +112,7 @@ Never treat Codex output as automatically correct.
 
 ### Playwright MCP
 
-Use Playwright MCP for browser-based validation of web applications, including:
+Delegate to Playwright MCP, by default, browser-based validation of web applications, including:
 
 - Reproducing user interface issues and confirming fixes.
 - Navigating critical workflows and validating visible application states.
@@ -96,6 +121,17 @@ Use Playwright MCP for browser-based validation of web applications, including:
 - Inspecting browser console errors and network failures when relevant.
 - Capturing visual evidence when useful.
 - Performing exploratory validation after frontend changes.
+
+Any change touching a template, view, form rendering, or client-side script is a frontend change for this purpose — run it through Playwright MCP (or another browser-automation tool already active in the session) before reporting the change as working. Passing automated tests is not a substitute: tests verify the code paths they were written for, not that the page renders and behaves correctly for a real user.
+
+**Red flags that mean "delegate, don't go direct":**
+
+| Thought | Reality |
+|---------|---------|
+| "The tests pass, so it works" | Tests don't execute JavaScript the way a real browser does, and don't catch markup/script errors outside what they assert. |
+| "It's a small UI tweak" | Small tweaks are exactly what a quick browser check is cheap enough to cover — size is not the exemption. |
+| "I read the template, it looks right" | Looking right in source is not the same as rendering right; script load order and runtime errors only show up in a browser. |
+| "I'll trust it and let the user find issues" | The point of this tool is to find them before the user does. |
 
 Prefer `localhost`, development, or staging environments.
 

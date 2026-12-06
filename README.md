@@ -1,3 +1,8 @@
+
+Contato
+https://www.linkedin.com/in/deidson-macedo
+
+
 # Claude Development Environment
 
 Reproducible, self-healing Windows development environment for Claude Code, Codex CLI, Google Antigravity CLI (AGY), Claude plugins, Codex Agent Skills and MCP integrations.

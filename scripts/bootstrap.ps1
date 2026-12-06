@@ -8,8 +8,9 @@ $script:TranscriptStarted = $false
 
 # ============================================================
 # DMACO DEVELOPMENT ENVIRONMENT BOOTSTRAP
-# Version: 7.3 - adds PowerShell 7 (managed) and Obsidian (optional) for
-#                universal-ai-agent-memory-bridge
+# Version: 7.4 - Obsidian now also gets an update-check/prompt, not just
+#                install-if-missing (PowerShell 7 and Obsidian added in 7.3
+#                for universal-ai-agent-memory-bridge)
 #
 # POLICY
 #
@@ -1240,6 +1241,70 @@ function Offer-WingetUpdate {
     }
 
     Write-Status "UPDATED" $Component.Name
+}
+
+
+# Obsidian variant of Offer-WingetUpdate: same catalog/prompt logic, but the
+# post-update health check is by file path + ProductVersion (see
+# Ensure-Obsidian above for why - no PATH command, no usable --version).
+# Non-fatal: optional component, a failure here only warns.
+function Offer-ObsidianUpdate {
+    param([Parameter(Mandatory)][string]$Catalog)
+
+    try {
+        if (-not (Get-ObsidianExePath)) {
+            return
+        }
+
+        $Info = Get-WingetUpgradeInfo `
+            -Catalog $Catalog `
+            -Id "Obsidian.Obsidian"
+
+        if (-not $Info) {
+            Write-Status "CURRENT" "Obsidian"
+            return
+        }
+
+        if (-not (
+            Confirm-Update `
+                -Tool "Obsidian" `
+                -Current $Info.Current `
+                -Available $Info.Available
+        )) {
+            Write-Status "KEEP" "Obsidian"
+            return
+        }
+
+        Write-Status "UPDATE" "Obsidian"
+
+        winget upgrade `
+            --id "Obsidian.Obsidian" `
+            -e `
+            --source winget `
+            --accept-package-agreements `
+            --accept-source-agreements
+
+        if ($LASTEXITCODE -ne 0) {
+            Write-LogWarning "Could not update Obsidian."
+            return
+        }
+
+        $ExePath = Get-ObsidianExePath
+
+        if (-not $ExePath) {
+            Write-LogWarning "Obsidian was not found after update."
+            return
+        }
+
+        $ProductVersion = [string](Get-Item -LiteralPath $ExePath).VersionInfo.ProductVersion
+        Write-Status "UPDATED" ("Obsidian - {0}" -f $ProductVersion)
+    }
+    catch {
+        Write-LogWarning (
+            "Obsidian update check failed, continuing (optional component): {0}" -f
+            $_.Exception.Message
+        )
+    }
 }
 
 
@@ -3793,6 +3858,8 @@ foreach ($Package in $ManagedWingetPackages) {
         -Component $Package `
         -Catalog $WingetCatalog
 }
+
+Offer-ObsidianUpdate -Catalog $WingetCatalog
 
 Refresh-Path
 

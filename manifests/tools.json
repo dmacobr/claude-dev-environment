@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "bootstrapVersion": "7.3",
+  "bootstrapVersion": "7.4",
   "reference": {
     "claude": "2.1.238",
     "codex": "0.149.0",
@@ -19,7 +19,7 @@
     "obsidian": {
       "note": "Not a managed base tool: winget-installed exe is not added to PATH and has no usable --version output. Checked/installed by file path (Get-ObsidianExePath in bootstrap.ps1, Show-Obsidian in doctor.ps1). Used by the follow-up project universal-ai-agent-memory-bridge (Etapa 5).",
       "wingetId": "Obsidian.Obsidian",
-      "referenceProductVersion": "1.14.4.0"
+      "referenceProductVersion": "1.15.1.0"
     }
   },
   "updatePolicy": {

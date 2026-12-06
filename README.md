@@ -50,7 +50,7 @@ Local version newer than the published stable version
 -> never downgrade automatically
 ```
 
-The current bootstrap line is V7.3.
+The current bootstrap line is V7.4.
 
 ## Timeline and logs
 
@@ -169,7 +169,7 @@ The bootstrap currently manages the WinGet Python 3.12 package, but it does not 
 
 Checked/installed on a best-effort basis — a failure here only warns, it never fails the bootstrap:
 
-- **Obsidian**: not on `PATH` after a winget install and has no usable `--version` output, so it is checked by file path instead of by command name. Needed for [universal-ai-agent-memory-bridge](https://github.com/dmacobr/universal-ai-agent-memory-bridge)'s Obsidian vault (Etapa 5), not by anything in this repository itself.
+- **Obsidian**: not on `PATH` after a winget install and has no usable `--version` output, so it is checked by file path instead of by command name (install, and now also the update-check/prompt, as of v7.4). Needed for [universal-ai-agent-memory-bridge](https://github.com/dmacobr/universal-ai-agent-memory-bridge)'s Obsidian vault (Etapa 5), not by anything in this repository itself.
 
 ## AI CLI update policy
 

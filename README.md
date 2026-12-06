@@ -13,6 +13,8 @@ The repository is designed to configure a new developer machine without synchron
 
 This repository provisions the machine (installs, updates, repairs). The follow-up layer built on top of it is [dmacobr/universal-ai-agent-memory-bridge](https://github.com/dmacobr/universal-ai-agent-memory-bridge) — shared memory/context between Claude, Codex and Gemini/Antigravity, assuming this bootstrap already ran. It needs, beyond the base tools managed here: PowerShell 7 (`pwsh`, managed as of bootstrap v7.3) and Obsidian (optional, managed as of v7.3). A second Claude profile (`CLAUDE_CONFIG_DIR`) for that project's optional dual-account track can be scaffolded with `scripts\ensure-secondary-claude-profile.ps1` (never logs in automatically).
 
+Step-by-step combined walkthrough (in Portuguese): [docs/GUIA-DE-USO.md](https://github.com/dmacobr/universal-ai-agent-memory-bridge/blob/main/docs/GUIA-DE-USO.md) in that repository.
+
 ## Bootstrap behavior
 
 Run:
